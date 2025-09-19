@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guessing numbers </title>
+  <style>
+    /* Main website styles */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #1e293b; 
+      color: white;
+    }
+    <source src="13.aria Math mp3" type="audio/mpeg">
+    </audio>
+  
+    header {
+      background:(https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80) no-repeat center center fixed;  
+      background-size: cover;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      padding: 2rem;
+    }
+
+    /* Game card styles */
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#60a5fa;--muted:#94a3b8;--success:#10b981;--danger:#ef4444}
+    .game-card{width:100%;max-width:720px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04); margin: 2rem auto; background: url('your-image.jpg') no-repeat center center fixed; background-size: cover; color: #e6eef8;}
+    h1,h2{margin:0 0 10px;}
+    p.lead{margin:0 0 18px;color:var(--muted);}
+    .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px;}
+    label{font-size:13px;color:var(--muted);}
+    select,input[type=number]{background:black;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;color:inherit;min-width:120px;}
+    .game-row{display:flex;gap:12px;align-items:center;}
+    .guess-input{flex:1;}
+    button{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:#04233a;font-weight:600;cursor:pointer;}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);}
+    .feedback{margin-top:16px;padding:14px;border-radius:10px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.03);}
+    .hint{color:var(--muted);font-size:14px;}
+    .statline{display:flex;gap:16px;margin-top:12px;color:var(--muted);font-size:13px;}
+    footer.game-footer{margin-top:18px;color:var(--muted);font-size:13px;}
+    @media (max-width:520px){.controls{flex-direction:column;align-items:stretch}.game-row{flex-direction:column;align-items:stretch}button{width:100%}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎮 My Game Website</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#game">Play Game</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <h2>Welcome!</h2>
+    <p>This is my website where you can play my number guessing game. Scroll down to start playing!</p>
+  </main>
+
+  <main id="game">
+    <h2>Play the Number Guessing Game</h2>
+    <div class="game-card" role="main">
+      <h1>🔢 Number Guessing Game</h1>
+      <p class="lead">Pick a range, try to guess the secret number. You'll get feedback and a score for fewer attempts. Good luck!</p>
+
+      <div class="controls">
+        <div>
+          <label for="range">Range</label><br>
+          <select id="range">
+            <option value="10">1 - 10 (Easy)</option>
+            <option value="50">1 - 50 (Normal)</option>
+            <option value="100" selected>1 - 100 (Classic)</option>
+            <option value="500">1 - 500 (Hard)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="maxAttempts">Max attempts (0 = unlimited)</label><br>
+          <select id="maxAttempts">
+            <option value="0">0 (Unlimited)</option>
+            <option value="5">5</option>
+            <option value="7">7</option>
+            <option value="10" selected>10</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="hints">Show hints</label><br>
+          <select id="hints">
+            <option value="on" selected>On</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+
+        <div style="margin-left:auto">
+          <button id="newGameBtn">New Game</button>
+          <button id="resetScoreBtn" class="ghost">Reset</button>
+        </div>
+      </div>
+
+      <div class="game-row">
+        <input id="guessInput" class="guess-input" type="number" placeholder="Enter your guess" />
+        <button id="submitBtn">Guess</button>
+      </div>
+
+      <div class="feedback" id="feedback">
+        <div class="hint" id="hint">Choose a range and press <strong>New Game</strong> to start.</div>
+        <div class="statline">
+          <div>Attempts: <span id="attempts">0</span></div>
+          <div>Remaining: <span id="remaining">—</span></div>
+          <div>Best (fewest): <span id="best">—</span></div>
+        </div>
+      </div>
+
+      <footer class="game-footer">
+        Tip: Press Enter to submit a guess. The page stores your best score for the chosen range locally.
+      </footer>
+    </div>
+  </main>
+
+  <!-- Background music -->
+  <audio autoplay loop>
+    <source src="your-music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    (function(){
+      const rangeEl = document.getElementById('range');
+      const maxAttemptsEl = document.getElementById('maxAttempts');
+      const hintsEl = document.getElementById('hints');
+      const newGameBtn = document.getElementById('newGameBtn');
+      const resetScoreBtn = document.getElementById('resetScoreBtn');
+      const guessInput = document.getElementById('guessInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const hint = document.getElementById('hint');
+      const attemptsEl = document.getElementById('attempts');
+      const remainingEl = document.getElementById('remaining');
+      const bestEl = document.getElementById('best');
+
+      let secret = null;
+      let attempts = 0;
+      let maxAttempts = 0;
+      let maxRange = 100;
+
+      function readBest(range){
+        try{
+          const key = 'ng_best_' + range;
+          const v = localStorage.getItem(key);
+          return v ? Number(v) : null;
+        }catch(e){return null}
+      }
+      function writeBest(range, value){
+        try{ localStorage.setItem('ng_best_' + range, String(value)); }catch(e){}
+      }
+      function resetBest(range){
+        try{ localStorage.removeItem('ng_best_' + range); }catch(e){}
+      }
+
+      function newGame(){
+        maxRange = Number(rangeEl.value) || 100;
+        maxAttempts = Number(maxAttemptsEl.value) || 0;
+        secret = Math.floor(Math.random()*maxRange) + 1;
+        attempts = 0;
+        guessInput.disabled = false;
+        submitBtn.disabled = false;
+        guessInput.value = '';
+        guessInput.focus();
+        updateStats();
+        hint.textContent = `I'm thinking of a number between 1 and ${maxRange}. Good luck!`;
+      }
+
+      function updateStats(){
+        attemptsEl.textContent = attempts;
+        remainingEl.textContent = maxAttempts === 0 ? '∞' : Math.max(0, maxAttempts - attempts);
+        const b = readBest(maxRange);
+        bestEl.textContent = b === null ? '—' : b;
+      }
+  
+      function endGame(win){
+        guessInput.disabled = true;
+        submitBtn.disabled = true;
+        if(win){
+          const b = readBest(maxRange);
+          if(b === null || attempts < b){
+            writeBest(maxRange, attempts);
+            hint.textContent = `🎉 Correct! The number was ${secret}. You guessed it in ${attempts} attempt${attempts===1?'':'s'} — new best for range 1-${maxRange}!`;
+          } else {
+            hint.textContent = `🎉 Correct! The number was ${secret}. You guessed it in ${attempts} attempt${attempts===1?'':'s'}.`;
+          }
+        } else {
+          hint.textContent = `☹️ Out of attempts. The number was ${secret}.`;
+        }
+        updateStats();
+      }
+
+      function showHint(guess){
+        if(hintsEl.value === 'off') return '';
+        const distance = Math.abs(guess - secret);
+        if(distance === 0) return '';
+        if(distance <= Math.max(1, Math.floor(maxRange * 0.02))) return 'Boiling hot — extremely close!';
+        if(distance <= Math.max(2, Math.floor(maxRange * 0.05))) return 'Very hot — quite close.';
+        if(distance <= Math.max(5, Math.floor(maxRange * 0.12))) return 'Warm — you are getting there.';
+        if(distance <= Math.max(10, Math.floor(maxRange * 0.25))) return 'Cool — still some way to go.';
+        return 'Cold — far away.';
+      }
+
+      function submitGuess(){
+        const raw = guessInput.value;
+        if(raw === ''){ hint.textContent = 'Please enter a number.'; return }
+        const guess = Number(raw);
+        if(!Number.isFinite(guess) || guess < 1 || guess > maxRange){ hint.textContent = `Enter a whole number between 1 and ${maxRange}.`; return }
+
+        attempts += 1;
+        if(secret === null) { hint.textContent = 'Start a new game first.'; return }
+
+        if(guess === secret){ updateStats(); endGame(true); return }
+
+        const direction = guess < secret ? 'higher' : 'lower';
+        const hintText = showHint(guess);
+        hint.innerHTML = `Try <strong>${direction}</strong>. ${hintText ? '<span class="hint">' + hintText + '</span>' : ''}`;
+        updateStats();
+
+        if(maxAttempts !== 0 && attempts >= maxAttempts){ endGame(false); }
+      }
+
+      newGameBtn.addEventListener('click', newGame);
+      submitBtn.addEventListener('click', submitGuess);
+      guessInput.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitGuess(); });
+      resetScoreBtn.addEventListener('click', function(){ resetBest(rangeEl.value); updateStats(); hint.textContent = 'Best score reset for this range.'; });
+
+      (function init(){
+        updateStats();
+        newGame();
+      })();
+    })();
+  </script>
+</body>
+</html>
